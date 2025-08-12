@@ -1,0 +1,160 @@
+Build me a complete full-stack website inspired by Entrepedia’s clean, modern, minimal styling with both a public marketing site and authenticated dashboards for customers and admins.
+
+Core Concept
+The site will sell:
+
+Five lifestyle products — sold via monthly subscription
+
+Done-For-You (DFY) digital products — sold for a one-time payment
+
+Users must create an account to purchase. After logging in, they get access to a customer dashboard to manage subscriptions and download products.
+Admins get an admin dashboard to manage users, transactions, and upload new products.
+
+Tech Stack
+Frontend: React + Tailwind CSS
+
+Backend: Node.js + Express.js
+
+Database: PostgreSQL (via Prisma ORM)
+
+Authentication: JWT-based auth with bcrypt password hashing
+
+Payments: Stripe (subscriptions & one-time)
+
+File Storage: AWS S3 (or similar) for large ZIP file hosting (private bucket with signed URL download)
+
+Hosting: Replit hosting (or Vercel for frontend, Railway/Render for backend)
+
+Public Pages
+Home
+
+Hero section with headline, subheadline, and CTA buttons (“Browse Lifestyle Products”, “Explore DFY Products”)
+
+Overview of 5 lifestyle products with subscription CTA
+
+Overview of DFY products with one-time purchase CTA
+
+Testimonials carousel
+
+Footer with About, Contact, Terms, Privacy
+
+Product Details Page (for lifestyle or DFY product)
+
+Image gallery, description, price (monthly or once-off)
+
+“Login to Purchase” if not signed in
+
+Login / Signup Page
+
+Minimal, clean form UI
+
+Password reset flow
+
+Customer Dashboard (after login)
+Sidebar navigation: Dashboard | My Lifestyle Products | My DFY Products | Transactions | Account Settings
+
+Dashboard Home
+
+Welcome message
+
+Summary cards: Active Subscriptions, Purchased DFY Products, Pending Payments
+
+My Lifestyle Products
+
+List of 5 lifestyle products
+
+Subscription status, renewal date, payment link if failed
+
+My DFY Products
+
+Categories shown as tabs or filters
+
+Each product with image, description, and Download ZIP button (only if purchased)
+
+Downloads served via signed S3 URLs to prevent unauthorized sharing
+
+Transactions
+
+Table of past purchases (date, product name, amount, status)
+
+Account Settings
+
+Update name, email, password
+
+Cancel subscriptions
+
+Admin Dashboard (after admin login)
+Sidebar navigation: Users | Transactions | Products | Upload New Product | Settings
+
+Users Page
+
+Search/filter users
+
+View account details, purchase history
+
+Transactions Page
+
+Table of all transactions (sortable by date, product, amount, status)
+
+Products Page
+
+Manage Lifestyle and DFY products (edit, delete)
+
+Upload New Product
+
+Form: Product name, category (for DFY), price type (subscription/one-time), upload ZIP file to S3
+
+Backend API Routes
+Auth:
+
+POST /api/auth/signup — create account
+
+POST /api/auth/login — log in
+
+POST /api/auth/logout — log out
+
+POST /api/auth/reset-password — send reset link
+
+Products:
+
+GET /api/products — list all products (public)
+
+GET /api/products/:id — product details
+
+POST /api/products — [Admin] add product
+
+PUT /api/products/:id — [Admin] edit product
+
+DELETE /api/products/:id — [Admin] delete product
+
+Purchases / Payments:
+
+POST /api/checkout — create Stripe checkout session
+
+POST /api/webhooks/stripe — Stripe webhook for payment confirmation
+
+Downloads:
+
+GET /api/download/:productId — generate signed S3 URL if purchased
+
+Admin:
+
+GET /api/users — list all users
+
+GET /api/transactions — list all transactions
+
+Styling
+Use Tailwind CSS with a neutral palette (#f9fafb background, #1f2937 text, accent color #2563eb for CTAs)
+
+Typography: Clean sans-serif (Inter or similar)
+
+Card-based layout for product lists
+
+Keep dashboards consistent with Entrepedia’s flat, minimal UI (simple icons, clear sections)
+
+Security
+Protect all authenticated routes with JWT middleware
+
+Only allow signed URLs for downloads, expiring after a short period (e.g., 60s)
+
+Validate file uploads (ZIP only, max size limit)
